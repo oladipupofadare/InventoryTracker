@@ -176,4 +176,57 @@ public class ProductsController : Controller
         product.Name = product.Name.Trim();
         product.Category = product.Category.Trim();
     }
+    public async Task<IActionResult> PostStock(int id)
+    {
+        var product = await _context.Products.FindAsync(id);
+        if (product == null) return NotFound();
+        return View(new StockMovementViewModel {
+            ProductId = product.Id, ProductName = product.Name,
+            Sku = product.Sku, QuantityOnHand = product.QuantityOnHand
+        });
+    }
+
+    [HttpPost]
+    [ValidateAntiForgeryToken]
+    public async Task<IActionResult> PostStock(StockMovementViewModel model)
+    {
+        var product = await _context.Products.FindAsync(model.ProductId);
+        if (product == null) return NotFound();
+        model.ProductName = product.Name;
+        model.Sku = product.Sku;
+        model.QuantityOnHand = product.QuantityOnHand;
+
+        if (model.TransactionType == TransactionType.Outbound &&
+            model.Quantity > product.QuantityOnHand)
+        {
+            ModelState.AddModelError(nameof(model.Quantity),
+                $"Only {product.QuantityOnHand} in stock. Outbound quantity cannot be more.");
+        }
+        if (!ModelState.IsValid) return View(model);
+
+        product.QuantityOnHand += model.TransactionType == TransactionType.Inbound
+            ? model.Quantity : -model.Quantity;
+
+        _context.InventoryTransactions.Add(new InventoryTransaction {
+            ProductId = product.Id,
+            TransactionType = model.TransactionType,
+            Quantity = model.Quantity,
+            TransactionDate = DateTime.UtcNow,
+            Notes = model.Notes
+        });
+        await _context.SaveChangesAsync();
+        TempData["Success"] = "Stock posted successfully.";
+        return RedirectToAction(nameof(History), new { id = product.Id });
+    }
+
+    public async Task<IActionResult> History(int id)
+    {
+        var product = await _context.Products
+            .Include(p => p.Transactions)
+            .FirstOrDefaultAsync(p => p.Id == id);
+        if (product == null) return NotFound();
+        product.Transactions = product.Transactions
+            .OrderByDescending(t => t.TransactionDate).ToList();
+        return View(product);
+    }
 }

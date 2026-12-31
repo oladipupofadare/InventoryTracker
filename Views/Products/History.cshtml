@@ -1,0 +1,33 @@
+@model InventoryTracker.Models.Product
+@{
+    ViewData["Title"] = "Transaction History";
+}
+<h1>Transaction History</h1>
+<p><strong>@Model.Name</strong> (@Model.Sku) — @Model.QuantityOnHand in stock</p>
+@if (TempData["Success"] != null)
+{
+    <div class="alert alert-success">@TempData["Success"]</div>
+}
+@if (!Model.Transactions.Any())
+{
+    <p>No stock movements yet.</p>
+}
+else
+{
+    <table class="table">
+        <thead><tr><th>Date</th><th>Type</th><th>Quantity</th><th>Notes</th></tr></thead>
+        <tbody>
+        @foreach (var t in Model.Transactions)
+        {
+            <tr>
+                <td>@t.TransactionDate.ToLocalTime().ToString("yyyy-MM-dd HH:mm")</td>
+                <td>@t.TransactionType</td>
+                <td>@t.Quantity</td>
+                <td>@t.Notes</td>
+            </tr>
+        }
+        </tbody>
+    </table>
+}
+<a asp-action="PostStock" asp-route-id="@Model.Id" class="btn btn-primary">Post stock</a>
+<a asp-action="Index" class="btn btn-secondary">Back to products</a>
