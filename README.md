@@ -24,6 +24,9 @@ The idea came from my SAIT practicum at WestRock, where I posted inbound and out
 - Calculate the stock value for a product
 - Store products and inventory transactions in a relational database
 - Enforce unique SKUs with a database index
+- Post inbound and outbound stock
+- Block outbound posting when there is not enough stock
+- Show transaction history for each product
 
 ## Database design
 
@@ -43,15 +46,11 @@ Then open the local address shown in the terminal and go to /Products.
 
 ## Planned next
 
-- Post inbound stock and increase quantity on hand
-- Post outbound stock and decrease quantity on hand
-- Block outbound posting when there is not enough stock
-- Show transaction history for each product
 - Add a dashboard for total products, total units, and low-stock items
 - Add tests and deploy a live demo
 
 ## Project status
 
-This is an active personal portfolio project. The product-management pages are built and browser-tested. Inbound/outbound stock posting and transaction history are the next planned features.
+This is an active personal portfolio project. Product management, inbound/outbound stock posting, insufficient-stock blocking, and transaction history are built and browser-tested.
 
 Built by Oladipupo Fadare, a Calgary-based junior software developer.
