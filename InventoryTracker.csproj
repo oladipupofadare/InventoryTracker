@@ -13,5 +13,9 @@
     </PackageReference>
     <PackageReference Include="Microsoft.EntityFrameworkCore.Sqlite" Version="10.*" />
   </ItemGroup>
-
+<ItemGroup>
+  <Compile Remove="InventoryTracker.Tests\**\*.cs" />
+  <Content Remove="InventoryTracker.Tests\**\*" />
+  <None Remove="InventoryTracker.Tests\**\*" />
+</ItemGroup>
 </Project>

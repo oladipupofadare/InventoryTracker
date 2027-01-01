@@ -47,9 +47,10 @@ Then open the local address shown in the terminal and go to /Products.
 ## Planned next
 
 
-- Add tests and deploy a live demo
+- Deploy a live demo
 
 ## Project status
 
-This is an active personal portfolio project. Product management, inbound/outbound stock posting, insufficient-stock blocking, transaction history, and dashboard (total products, total units, stock value, low-stock items) are built and browser-tested.
-Built by Oladipupo Fadare, a Calgary-based junior software developer.
+This is an active personal portfolio project. Product management, inbound/outbound stock posting, insufficient-stock blocking, transaction history, dashboard (total products, total units, stock value, low-stock items), and automated tests (3 passing) are built and browser-tested.
+Built by Oladipupo Fadare,
+ a Calgary-based junior software developer.

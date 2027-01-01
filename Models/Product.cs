@@ -31,6 +31,9 @@ public class Product
     [Display(Name = "Unit price")]
     public decimal UnitPrice { get; set; }
 
+    public bool IsLowStock => QuantityOnHand <= ReorderLevel;
+
+public decimal StockValue => QuantityOnHand * UnitPrice;
     public ICollection<InventoryTransaction> Transactions { get; set; }
         = new List<InventoryTransaction>();
 }
