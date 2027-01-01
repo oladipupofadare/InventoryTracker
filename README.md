@@ -46,11 +46,10 @@ Then open the local address shown in the terminal and go to /Products.
 
 ## Planned next
 
-- Add a dashboard for total products, total units, and low-stock items
+
 - Add tests and deploy a live demo
 
 ## Project status
 
-This is an active personal portfolio project. Product management, inbound/outbound stock posting, insufficient-stock blocking, and transaction history are built and browser-tested.
-
+This is an active personal portfolio project. Product management, inbound/outbound stock posting, insufficient-stock blocking, transaction history, and dashboard (total products, total units, stock value, low-stock items) are built and browser-tested.
 Built by Oladipupo Fadare, a Calgary-based junior software developer.

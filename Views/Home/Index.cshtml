@@ -1,8 +1,38 @@
-﻿@{
-    ViewData["Title"] = "Home Page";
+﻿@model InventoryTracker.Models.DashboardViewModel
+@{
+    ViewData["Title"] = "Dashboard";
 }
 
-<div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
+<h1 class="mb-4">Inventory Dashboard</h1>
+
+<div class="row g-3 mb-4">
+    <div class="col-md-3"><div class="card p-3"><h6>Total Products</h6><h2>@Model.TotalProducts</h2></div></div>
+    <div class="col-md-3"><div class="card p-3"><h6>Total Units</h6><h2>@Model.TotalUnits</h2></div></div>
+    <div class="col-md-3"><div class="card p-3"><h6>Stock Value</h6><h2>@Model.TotalStockValue.ToString("C")</h2></div></div>
+    <div class="col-md-3"><div class="card p-3"><h6>Low Stock</h6><h2>@Model.LowStockCount</h2></div></div>
 </div>
+
+<h3>Low-stock items</h3>
+@if (!Model.LowStockProducts.Any())
+{
+    <p>No low-stock items.</p>
+}
+else
+{
+    <table class="table">
+        <thead><tr><th>SKU</th><th>Name</th><th>Quantity</th><th>Reorder Level</th></tr></thead>
+        <tbody>
+        @foreach (var product in Model.LowStockProducts)
+        {
+            <tr>
+                <td>@product.Sku</td>
+                <td>@product.Name</td>
+                <td>@product.QuantityOnHand</td>
+                <td>@product.ReorderLevel</td>
+            </tr>
+        }
+        </tbody>
+    </table>
+}
+
+<a class="btn btn-primary" asp-controller="Products" asp-action="Index">View Products</a>
